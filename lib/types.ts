@@ -55,6 +55,8 @@ export type Exercise = {
   images: string[];
   gif: string | null;
   bodymap: unknown;
+  /** Curated everyday basics (see lib/programs.ts); shown first. */
+  featured: boolean;
   created_by: string | null;
   created_at: string;
 };

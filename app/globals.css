@@ -63,12 +63,23 @@ body {
   font-feature-settings: "tnum";
 }
 
-/* Native dialog as bottom sheet */
+/* Keyboard focus is always visible; mouse and touch taps stay clean. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+button, [role="tab"], summary, select { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Native dialog as bottom sheet. On wide screens it stays phone-width instead of stretching edge to edge. */
 dialog.sheet {
-  margin: auto 0 0 0;
+  margin: auto auto 0 auto;
   inset-inline: 0;
   width: 100%;
-  max-width: 100%;
+  max-width: 32rem;
   max-height: 92dvh;
   border: 0;
   padding: 0;

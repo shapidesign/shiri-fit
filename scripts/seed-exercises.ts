@@ -3,11 +3,13 @@
  *   npx tsx --env-file=.env.local scripts/seed-exercises.ts
  *
  * 1. free-exercise-db (public domain, 876 exercises with images) — always, with Hebrew names/steps from exercises-he.json.
- * 2. MuscleWiki curated subset (female videos + bodymaps) — only if MUSCLEWIKI_API_KEY has API access (TESTING+).
- * 3. ExerciseDB animated GIFs, attached to existing rows with the same name.
+ * 2. Curated basics flagged `featured`.
+ * 3. MuscleWiki curated subset (female videos + bodymaps) — only if MUSCLEWIKI_API_KEY has API access (TESTING+).
+ * 4. ExerciseDB animated GIFs, attached to existing rows with the same name.
  */
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
+import { featuredIds } from "../lib/programs";
 import { fromFed, fromMw, nameKey, type FedExercise, type MwExercise } from "../lib/exercise-normalize";
 
 const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
@@ -26,6 +28,14 @@ async function seedFed() {
     if (error) throw error;
   }
   console.log(`free-exercise-db: upserted ${rows.length}`);
+}
+
+/** Flag the curated basics (lib/programs.ts) so the library and generator show them first. Needs the featured_exercises migration. */
+async function markFeatured() {
+  const ids = featuredIds();
+  const { error } = await admin.from("exercises").update({ featured: true }).eq("source", "free-exercise-db").in("source_id", ids);
+  if (error) throw error;
+  console.log(`featured: ${ids.length} basics flagged`);
 }
 
 const MW = "https://api.musclewiki.com";
@@ -85,4 +95,4 @@ async function seedExerciseDbGifs() {
   console.log(`exercisedb: ${hits.length}/${data?.length ?? 0} rows got a GIF`);
 }
 
-seedFed().then(seedMuscleWiki).then(seedExerciseDbGifs).catch((e) => { console.error(e); process.exit(1); });
+seedFed().then(markFeatured).then(seedMuscleWiki).then(seedExerciseDbGifs).catch((e) => { console.error(e); process.exit(1); });

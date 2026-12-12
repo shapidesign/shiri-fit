@@ -2,7 +2,7 @@
 
 import { endOfWeek, format, isToday, startOfWeek } from "date-fns";
 import { he } from "date-fns/locale";
-import { Check, ChevronLeft, ChevronRight, HeartPulse, Play, Plus, User } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Dumbbell, HeartPulse, Play, Plus, User } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { discardDraft, readDraft, type ActiveSession } from "@/lib/active-session";
@@ -125,9 +125,10 @@ export function HomeScreen({ openRecovery = false }: { openRecovery?: boolean })
           <h2 className="mt-3 text-3xl font-black leading-tight">האימון הבא שלך.</h2>
           <p className="mt-1 text-sm opacity-80">{g(profile.gender, "שבצי משהו בלוח, או צאי לאימון חופשי עכשיו.", "שבץ משהו בלוח, או צא לאימון חופשי עכשיו.")}</p>
           <div className="mt-5 flex gap-2">
-            <Link href="/plan" className="inline-flex h-12 flex-1 items-center justify-center rounded-2xl bg-accent font-semibold text-accent-ink active:scale-[0.97]">לתכנון האימון הבא</Link>
-            <Link href="/session" className="inline-flex h-12 items-center justify-center rounded-2xl bg-on-strong/10 px-4 font-semibold">אימון חופשי</Link>
+            <Link href="/workouts" className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold text-accent-ink active:scale-[0.97]"><Dumbbell className="h-4 w-4" aria-hidden /> תוכניות חדר כושר</Link>
+            <Link href="/plan" className="inline-flex h-12 items-center justify-center rounded-2xl bg-on-strong/10 px-4 font-semibold">ללוח</Link>
           </div>
+          <Link href="/session" className="mt-3 inline-block text-sm font-semibold underline opacity-80">או אימון חופשי עכשיו</Link>
         </Card>
       ))}
 

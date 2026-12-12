@@ -1,7 +1,7 @@
 import type { Exercise } from "./types";
 
 /** `gif` is left out so re-seeding never wipes the ExerciseDB matches. */
-export type ExerciseInsert = Omit<Exercise, "id" | "created_at" | "created_by" | "bodymap" | "gif" | "steps_he"> & { bodymap?: unknown; steps_he?: string[] | null };
+export type ExerciseInsert = Omit<Exercise, "id" | "created_at" | "created_by" | "bodymap" | "gif" | "steps_he" | "featured"> & { bodymap?: unknown; steps_he?: string[] | null };
 
 const MUSCLE_ALIAS: Record<string, string> = {
   quadriceps: "quads",

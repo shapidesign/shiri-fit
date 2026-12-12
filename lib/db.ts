@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import { exerciseOr } from "@/lib/exercise-or";
 import { cooldownCount, fitsEquipment, fitsLevel, FOCUS_LABEL, GENERATED_VIBES, isTimedVibe, mainCount, partsOrder, pickMain, pickPreferring, pickWarmup, progressFor, restFor, splitMinutes, STRETCH, trainingSignals, usableWithGear, volumeFor, WARMUP, WARMUP_TERMS, warmCoolSeconds, warmupSeconds, weekRow, type Focus, type GearCounts } from "@/lib/generate";
 import { equipmentLabel, gearCategories, intensityFor, muscleLabel, needsWeight, normalizeEquipment, vibeLabel } from "@/lib/labels";
+import { buildDay, sourceIds, type ProgramDay } from "@/lib/programs";
 import { chosenWork, suggestWeight, type LoggedSet } from "@/lib/progression";
 import { createClient } from "@/lib/supabase/client";
 import type { Exercise, Phase, Profile, ScheduledWorkout, TemplateExercise, Vibe, WorkoutLog, WorkoutPlan, WorkoutTemplate } from "@/lib/types";
@@ -30,8 +31,8 @@ export async function searchExercises(opts: { q?: string; muscles?: string[]; ca
   if (or) query = query.or(or);
   if (opts.muscles?.length) query = query.overlaps("muscles", opts.muscles);
   if (opts.categories?.length) query = query.in("category", opts.categories);
-  // MuscleWiki rows (with video) first, then ones with a GIF, then by name
-  const { data } = await query.order("source", { ascending: false }).order("gif", { nullsFirst: false }).order("name");
+  // Curated basics first, then MuscleWiki rows (with video), then ones with a GIF, then by name
+  const { data } = await query.order("featured", { ascending: false }).order("source", { ascending: false }).order("gif", { nullsFirst: false }).order("name");
   return (data ?? []) as Exercise[];
 }
 
@@ -251,6 +252,16 @@ export async function saveGeneratedTemplate(t: TemplateWithExercises): Promise<s
     if (exErr) throw exErr;
   }
   return data.id;
+}
+
+/** One program day as an unsaved template, with its exercises looked up by source id. */
+export async function programTemplate(profile: Profile, day: ProgramDay): Promise<TemplateWithExercises> {
+  const { data, error } = await db().from("exercises").select("*").eq("source", "free-exercise-db").in("source_id", sourceIds([day]));
+  if (error) throw error;
+  const byId = new Map((data as Exercise[]).map((e) => [e.source_id!, e]));
+  const built = buildDay(day, byId);
+  if (!built.template_exercises.some((r) => r.phase === "main")) throw new Error("program exercises missing from the database");
+  return { ...built, id: "", user_id: profile.id, notes: null, created_at: "" };
 }
 
 export const swapTemplateExercise = (rowId: string, exerciseId: number) =>

@@ -132,8 +132,9 @@ export const nextLevel = (prev: { level: number; target: number; done: number } 
 export const weekIndex = (start: Date, date: string) =>
   Math.min(3, Math.floor(differenceInCalendarDays(new Date(`${date}T00:00`), start) / 7));
 
-/** Ties go to exercises with an animated demo. */
-const byGif = (a: Pick<Exercise, "gif">, b: Pick<Exercise, "gif">) => Number(!!b.gif) - Number(!!a.gif);
+/** Ties go to curated basics, then to exercises with an animated demo. */
+const byGif = (a: Pick<Exercise, "gif" | "featured">, b: Pick<Exercise, "gif" | "featured">) =>
+  Number(!!b.featured) - Number(!!a.featured) || Number(!!b.gif) - Number(!!a.gif);
 
 /** `n` exercises from `pool`, preferring ones that hit `muscles`, then ones with a GIF, random within that. */
 export const pickPreferring = (pool: Exercise[], n: number, muscles: string[]) =>

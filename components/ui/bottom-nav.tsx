@@ -11,7 +11,7 @@ import { Sheet } from "@/components/ui/sheet";
 const TABS = [
   { href: "/", label: "בית", Icon: House },
   { href: "/plan", label: "תוכנית", Icon: CalendarDays },
-  { href: "/workouts", label: "תרגילים", Icon: Dumbbell },
+  { href: "/workouts", label: "אימונים", Icon: Dumbbell },
   { href: "/progress", label: "התקדמות", Icon: TrendingUp },
 ];
 
@@ -64,6 +64,7 @@ export function BottomNav({ hideBar = false }: { hideBar?: boolean }) {
       <Sheet open={open} onClose={() => setOpen(false)} title="מה בונים?">
         <div className="space-y-2">
           <Option Icon={CalendarRange} title="תוכנית חודשית" sub="חודש של אימונים עם מטרה ויעד, משובץ בלוח" onClick={() => { setOpen(false); router.push("/plan/new"); }} accent />
+          <Option Icon={Dumbbell} title="תוכנית חדר כושר מוכנה" sub="כל הגוף, עליון/תחתון, דחיפה/משיכה, ישבן" onClick={() => { setOpen(false); router.push("/workouts"); }} />
           <Option Icon={Sparkles} title="אימון בודד" sub="לפי הזמן, סוג האימון והציוד שיש לך" onClick={() => { setOpen(false); setSingle(true); }} />
           <Option Icon={NotebookPen} title="תיעוד אימון שכבר עשיתי" sub="סטודיו, ריצה, משהו ספונטני" onClick={() => { setOpen(false); setLogging(true); }} />
         </div>
