@@ -36,22 +36,20 @@ function alertDone() {
 /** Floating rest countdown. Counts toward an end time, so a locked screen doesn't drift it. */
 export function RestTimer({ endsAt, total, onChange }: Props) {
   const [now, setNow] = useState(Date.now);
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(POS_KEY) ?? "null");
+      return saved && typeof saved.x === "number" && typeof saved.y === "number" ? saved : null;
+    } catch { return null; }
+  });
   const drag = useRef<{ dx: number; dy: number; moved: boolean } | null>(null);
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(POS_KEY) ?? "null");
-      if (saved && typeof saved.x === "number" && typeof saved.y === "number") setPos(saved);
-    } catch { /* ignore */ }
-  }, []);
-
-  useEffect(() => {
     if (!endsAt) return;
-    setNow(Date.now());
+    const first = setTimeout(() => setNow(Date.now()), 0);
     const id = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(id);
+    return () => { clearTimeout(first); clearInterval(id); };
   }, [endsAt]);
 
   useEffect(() => {

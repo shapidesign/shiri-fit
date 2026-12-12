@@ -214,3 +214,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
 .scrollbar-none::-webkit-scrollbar { display: none; }
 
 .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem); }
+
+/* Two-frame exercise demo: start and end positions crossfade. */
+.demo-b { animation: demo-flip 1.8s steps(1, end) infinite; }
+@keyframes demo-flip { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }

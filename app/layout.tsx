@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://shiri-fit.vercel.app"),
   openGraph: { title: "Shiri Fit", description: "האימונים של שירי", siteName: "Shiri Fit", locale: "he_IL", type: "website" },
   title: { default: "Shiri Fit", template: "%s · Shiri Fit" },
-  description: "האימונים של שירי",
+  description: "אימוני חדר כושר פשוטים: תוכניות מוכנות, מעקב משקלים והתקדמות",
   applicationName: "Shiri Fit",
   appleWebApp: { capable: true, statusBarStyle: "black", title: "Shiri Fit" },
   icons: { apple: "/icons/apple-touch-icon.png?v=2", icon: "/icons/icon.svg?v=2" },

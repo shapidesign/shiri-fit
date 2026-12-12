@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Shiri Fit",
     short_name: "Shiri Fit",
-    description: "האימונים של שירי",
+    description: "אימוני חדר כושר פשוטים: תוכניות מוכנות, מעקב משקלים והתקדמות",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",
